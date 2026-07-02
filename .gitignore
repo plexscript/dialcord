@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Secrets / local env (keep .env.example as the template)
+.env
+.env.*
+!.env.example
+
+# Asterisk config with real SIP trunk credentials (see .env.example / README to recreate)
+asterisk/pjsip.conf
+asterisk/keys/
+
+# Call data & recordings (PII — phone numbers, audio, transcripts)
+data/*.db
+data/*.db-*
+data/recordings/*
+!data/recordings/.gitkeep
+
+# Logs & runtime
+*.log
+*.pid
+
+# Local reference image with SIP portal credentials
+sipconfig.png
+sipconfig.png:Zone.Identifier
+
+# OS / editor junk
+.DS_Store
+
+# WSL/NTFS alternate-data-stream junk
+*:Zone.Identifier

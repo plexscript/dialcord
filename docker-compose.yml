@@ -1,0 +1,22 @@
+# Asterisk PBX for the Discord<->PSTN bridge.
+#
+# network_mode: host is important on WSL2 so that:
+#   - SIP (5061/tls) and RTP (10000-20000/udp) reach narayana.im,
+#   - Asterisk can reach the bot's AudioSocket server on 127.0.0.1:9092,
+#   - the bot can reach ARI on 127.0.0.1:8088.
+#
+# Pin a known-good Asterisk (>=18; 20 LTS recommended) — the andrius/asterisk
+# image bundles the res_pjsip, res_ari, and AudioSocket modules we rely on.
+
+services:
+  asterisk:
+    image: andrius/asterisk:20
+    container_name: asterisk-bridge
+    network_mode: host
+    volumes:
+      - ./asterisk/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./asterisk/ari.conf:/etc/asterisk/ari.conf:ro
+      - ./asterisk/http.conf:/etc/asterisk/http.conf:ro
+      - ./data/recordings:/var/spool/asterisk/recording
+    restart: unless-stopped
